@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .mesh-bg {
+    background: radial-gradient(at 0% 0%, #6366f1 0px, transparent 50%),
+                radial-gradient(at 100% 0%, #a78bfa 0px, transparent 50%),
+                radial-gradient(at 100% 100%, #fda4af 0px, transparent 50%),
+                radial-gradient(at 0% 100%, #7dd3fc 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: meshShift 15s ease infinite alternate;
+  }
+}
+
+@keyframes meshShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 50% 100%;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  @apply bg-slate-900 mesh-bg min-h-screen text-slate-100;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/30;
+}
